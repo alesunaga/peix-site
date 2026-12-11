@@ -13,6 +13,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Paginacao } from "@/components/admin/Paginacao";
 import { PostDeleteButton } from "@/components/admin/PostDeleteButton";
 import { POST_CATEGORIA_LABELS, POST_STATUS_LABELS } from "@/lib/labels";
+import { visualizacoesPorPost } from "@/lib/analytics-queries";
 
 const TAMANHO_PAGINA = 20;
 
@@ -69,6 +70,9 @@ export default async function AdminPostsPage({
   ]);
 
   const totalPaginas = Math.max(1, Math.ceil(total / TAMANHO_PAGINA));
+
+  // Contador de visualizações (analytics próprio, pageviews de /blog/<slug>).
+  const visualizacoes = await visualizacoesPorPost(posts.map((p) => p.slug));
 
   return (
     <div>
@@ -127,7 +131,7 @@ export default async function AdminPostsPage({
       </div>
 
       <Card className="overflow-x-auto p-0">
-        <table className="w-full min-w-[820px] text-left text-sm">
+        <table className="w-full min-w-[920px] text-left text-sm">
           <thead>
             <tr className="border-b border-white/10 text-xs uppercase tracking-wide text-slate-400">
               <th className="px-4 py-3 font-medium">Título</th>
@@ -135,6 +139,7 @@ export default async function AdminPostsPage({
               <th className="px-4 py-3 font-medium">Status</th>
               <th className="px-4 py-3 font-medium">Autor</th>
               <th className="px-4 py-3 font-medium">Agendado/Publicado em</th>
+              <th className="px-4 py-3 text-right font-medium">Visualizações</th>
               <th className="px-4 py-3 font-medium">Ações</th>
             </tr>
           </thead>
@@ -152,6 +157,12 @@ export default async function AdminPostsPage({
                 <td className="px-4 py-3 whitespace-nowrap text-xs text-slate-500">
                   {formatarData(post.publicadoEm)}
                 </td>
+                <td className="px-4 py-3 text-right whitespace-nowrap">
+                  <ContadorVisualizacoes
+                    publicado={post.status === "PUBLICADO"}
+                    dados={visualizacoes.get(post.slug)}
+                  />
+                </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-end gap-3">
                     <Link
@@ -167,7 +178,7 @@ export default async function AdminPostsPage({
             ))}
             {posts.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
                   Nenhum post encontrado{q ? ` para "${q}"` : ""}.
                 </td>
               </tr>
@@ -182,6 +193,27 @@ export default async function AdminPostsPage({
         basePath="/admin/posts"
         searchParams={{ q, status: statusFiltro }}
       />
+    </div>
+  );
+}
+
+function ContadorVisualizacoes({
+  publicado,
+  dados,
+}: {
+  publicado: boolean;
+  dados?: { total: number; unicos: number; ultimos30: number };
+}) {
+  if (!publicado && !dados) return <span className="text-xs text-slate-600">—</span>;
+  const total = dados?.total ?? 0;
+  return (
+    <div
+      title={`${total} visualizações · ${dados?.unicos ?? 0} visitantes únicos (por dia) · ${dados?.ultimos30 ?? 0} nos últimos 30 dias`}
+    >
+      <p className="tabular-nums text-white">{total.toLocaleString("pt-BR")}</p>
+      <p className="text-[11px] tabular-nums text-slate-500">
+        {(dados?.ultimos30 ?? 0).toLocaleString("pt-BR")} em 30 dias
+      </p>
     </div>
   );
 }

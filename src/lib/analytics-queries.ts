@@ -16,19 +16,31 @@ import { prisma } from "@/lib/prisma";
 
 export type PeriodoDias = 7 | 30 | 90;
 
-function inicioDoPeriodo(dias: PeriodoDias): Date {
-  const data = new Date();
-  data.setDate(data.getDate() - dias);
-  return data;
-}
+// Dias contados no fuso de Brasília (America/Sao_Paulo, UTC-3 fixo desde o
+// fim do horário de verão em 2019). Antes (até v1.8) o dia era o dia UTC, e
+// uma visita às 22h aparecia no gráfico como sendo do dia seguinte.
+const FUSO = "America/Sao_Paulo";
+const formatoDiaISO = new Intl.DateTimeFormat("en-CA", {
+  timeZone: FUSO,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 
 function formatarDiaISO(data: Date): string {
-  return data.toISOString().slice(0, 10); // YYYY-MM-DD
+  return formatoDiaISO.format(data); // YYYY-MM-DD no fuso de Brasília
+}
+
+/** Meia-noite (Brasília) do primeiro dia de um período de `dias` dias que termina hoje. */
+function inicioDoPeriodo(dias: number): Date {
+  const inicio = new Date(`${formatarDiaISO(new Date())}T00:00:00-03:00`);
+  inicio.setUTCDate(inicio.getUTCDate() - (dias - 1));
+  return inicio;
 }
 
 export async function resumoPeriodo(dias: PeriodoDias) {
   const inicioAtual = inicioDoPeriodo(dias);
-  const inicioAnterior = inicioDoPeriodo((dias * 2) as PeriodoDias);
+  const inicioAnterior = inicioDoPeriodo(dias * 2);
 
   const [pageviewsAtual, pageviewsAnterior] = await Promise.all([
     prisma.analyticsPageview.findMany({
@@ -61,8 +73,8 @@ export async function serieTemporal(dias: PeriodoDias) {
   const contagemPorDia = new Map<string, number>();
   // Garante que todo dia do período apareça no gráfico, mesmo sem visita.
   for (let i = 0; i < dias; i++) {
-    const data = new Date();
-    data.setDate(data.getDate() - i);
+    const data = new Date(inicio);
+    data.setUTCDate(data.getUTCDate() + i);
     contagemPorDia.set(formatarDiaISO(data), 0);
   }
   for (const pv of pageviews) {
@@ -139,4 +151,45 @@ export async function funilConversao(dias: PeriodoDias) {
   const leadCapturado = diagnosticoConcluido + formularioEnviado;
 
   return { totalVisitas, diagnosticoConcluido, leadCapturado };
+}
+
+/**
+ * Visualizações de cada post do blog, a partir das pageviews de
+ * `/blog/<slug>` — sem tabela nem contador novo: é a mesma coleta do
+ * analytics próprio (sem cookies). Conta o histórico inteiro disponível
+ * (retenção de 13 meses, Analytics_Proprio_Site_PEIx_v1.0 §2) e os últimos
+ * 30 dias. Visitantes únicos = soma dos únicos de cada dia (o hash muda
+ * diariamente, então não dá para deduplicar a mesma pessoa entre dias).
+ */
+export async function visualizacoesPorPost(slugs: string[]) {
+  const resultado = new Map<string, { total: number; unicos: number; ultimos30: number }>();
+  if (slugs.length === 0) return resultado;
+
+  const pathParaSlug = new Map(slugs.map((slug) => [`/blog/${slug}`, slug]));
+  const inicio30 = inicioDoPeriodo(30);
+
+  const pageviews = await prisma.analyticsPageview.findMany({
+    where: { path: { in: Array.from(pathParaSlug.keys()) } },
+    select: { path: true, visitanteHash: true, criadoEm: true },
+  });
+
+  const unicosPorSlug = new Map<string, Set<string>>();
+  for (const pv of pageviews) {
+    const slug = pathParaSlug.get(pv.path);
+    if (!slug) continue;
+    const atual = resultado.get(slug) ?? { total: 0, unicos: 0, ultimos30: 0 };
+    atual.total += 1;
+    if (pv.criadoEm >= inicio30) atual.ultimos30 += 1;
+    resultado.set(slug, atual);
+
+    // hash já muda por dia, então o conjunto de hashes = únicos-por-dia somados
+    const conjunto = unicosPorSlug.get(slug) ?? new Set<string>();
+    conjunto.add(pv.visitanteHash);
+    unicosPorSlug.set(slug, conjunto);
+  }
+  for (const [slug, conjunto] of unicosPorSlug) {
+    resultado.get(slug)!.unicos = conjunto.size;
+  }
+
+  return resultado;
 }
