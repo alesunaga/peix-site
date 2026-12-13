@@ -37,8 +37,8 @@ export function HubAppsSection() {
         Ferramentas de IA que apoiam a docência
       </h2>
       <p className="mt-4 max-w-2xl text-lg text-slate-300">
-        Inteligência artificial proativa que devolve tempo ao professor no
-        planejamento diário.
+        A IA sugere e rascunha a partir do PEI de cada aluno, e tudo passa pela
+        revisão do professor antes do uso.
       </p>
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

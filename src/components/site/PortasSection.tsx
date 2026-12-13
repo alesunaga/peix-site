@@ -20,7 +20,7 @@ const PORTAS = [
     icon: GraduationCap,
     perfil: "Professor",
     texto:
-      "Você não recomeça do zero. O contexto do aluno chega pronto, e as sugestões de meta e atividade partem do que já se sabe sobre ele. O PEI deixa de ser uma sobrecarga.",
+      "Você não recomeça do zero. O contexto do aluno chega pronto, e as sugestões de meta e atividade partem do que já se sabe sobre ele. E cada revisão parte da anterior.",
   },
   {
     icon: Heart,

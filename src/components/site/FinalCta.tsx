@@ -16,7 +16,7 @@ export function FinalCta() {
         <h2 className="text-3xl font-bold text-white sm:text-4xl">
           Sua escola pronta para a fiscalização.{" "}
           <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-            Seus professores com mais tempo.
+            E cada aluno visto por inteiro.
           </span>
         </h2>
         <p className="mt-4 text-lg text-slate-300">

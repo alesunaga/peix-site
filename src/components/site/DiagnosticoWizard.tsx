@@ -31,12 +31,12 @@ const CATEGORIA_INFO: Record<Resultado["categoria"], { label: string; texto: str
   EM_TRANSICAO: {
     label: "Em transição",
     texto:
-      "Sua escola já tem processos de inclusão em andamento, mas ainda depende de ferramentas manuais. Estruturar e automatizar reduz o risco e o tempo gasto pela equipe.",
+      "Sua escola já tem processos de inclusão em andamento, mas ainda depende de ferramentas manuais. Reunir esse trabalho num só lugar, com histórico, reduz o risco de perder informação e de não conseguir comprovar o atendimento.",
   },
   AVANCADA: {
     label: "Avançada",
     texto:
-      "Sua escola já está bem encaminhada. O PEIx pode ajudar a manter esse nível com menos esforço manual e mais tempo para os professores.",
+      "Sua escola já está bem encaminhada. O próximo passo é manter o plano vivo o ano todo, com a equipe, a família e o próprio aluno contribuindo — é isso que o PEIx organiza.",
   },
 };
 
