@@ -109,7 +109,7 @@ export default async function AdminDashboardPage({
         <div>
           <p className="mb-1 text-sm font-medium text-white">Analytics</p>
           <p className="text-xs text-slate-400">
-            Estatísticas de acesso próprias — sem cookies, sem dado pessoal armazenado.
+            Estatísticas de acesso próprias do site, independentes do Pixel da Meta. Nenhum dado pessoal é armazenado.
           </p>
         </div>
         <div className="flex gap-1 rounded-lg border border-white/10 bg-white/5 p-1">

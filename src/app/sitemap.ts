@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/recursos`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/contato`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/diagnostico`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/escolas`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/blog`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/politica-de-privacidade`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/termos-de-uso`, changeFrequency: "yearly", priority: 0.3 },

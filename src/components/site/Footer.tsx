@@ -1,6 +1,7 @@
 // src/components/site/Footer.tsx
 import Link from "next/link";
 import { Logo } from "@/components/site/Logo";
+import { PreferenciasCookiesLink } from "@/components/site/PreferenciasCookiesLink";
 
 export function Footer() {
   return (
@@ -13,7 +14,7 @@ export function Footer() {
 
         <p>Sistema de Gestão do Núcleo de Práticas Inclusivas</p>
 
-        <nav aria-label="Links institucionais" className="flex gap-4">
+        <nav aria-label="Links institucionais" className="flex flex-wrap justify-center gap-4">
           <Link href="/politica-de-privacidade" className="hover:text-white">
             Privacidade
           </Link>
@@ -23,6 +24,7 @@ export function Footer() {
           <Link href="/contato" className="hover:text-white">
             Contato
           </Link>
+          <PreferenciasCookiesLink />
         </nav>
       </div>
     </footer>

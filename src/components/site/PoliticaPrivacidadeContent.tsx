@@ -21,6 +21,21 @@ const DADOS_COLETADOS = [
     onde: "Inscrição na Newsletter",
     dados: "Nome e e-mail",
   },
+  {
+    onde: "Formulários de cadastro em anúncios do Instagram e do Facebook",
+    dados:
+      "Os dados que você preencher no formulário da Meta, como nome, e-mail, telefone, cargo, nome da escola, cidade e as respostas às perguntas do formulário",
+  },
+  {
+    onde: "Navegação no site (estatísticas próprias)",
+    dados:
+      "Página visitada, site de origem, parâmetros de campanha (UTM) e tipo de dispositivo. O endereço IP e o navegador são convertidos em um código irreversível (hash) e não são guardados",
+  },
+  {
+    onde: "Navegação no site (Pixel da Meta, somente se você aceitar)",
+    dados:
+      "Páginas visitadas, o fato de você ter concluído o diagnóstico ou enviado o contato, identificadores de cookie e informações técnicas do navegador e do dispositivo. Nome, e-mail e respostas digitadas nunca são enviados à Meta",
+  },
 ];
 
 const FINALIDADES = [
@@ -39,6 +54,19 @@ const FINALIDADES = [
   {
     finalidade: "Enviar e-mails de novidades do blog, caso você se inscreva na newsletter",
     base: "Consentimento (confirmado por double opt-in)",
+  },
+  {
+    finalidade: "Entrar em contato com quem preencheu um formulário de cadastro em anúncio da Meta",
+    base: "Consentimento (art. 7º, I)",
+  },
+  {
+    finalidade: "Gerar estatísticas agregadas de acesso ao site",
+    base: "Legítimo interesse (art. 7º, IX)",
+  },
+  {
+    finalidade:
+      "Medir o resultado das campanhas e mostrar anúncios do PEIx a quem já visitou o site (remarketing), por meio do Pixel da Meta",
+    base: "Consentimento (art. 7º, I), dado no aviso de cookies",
   },
   {
     finalidade: "Manter registro de segurança e auditoria (ex.: data e origem do envio)",
@@ -68,7 +96,7 @@ function P({ children }: { children: React.ReactNode }) {
 export function PoliticaPrivacidadeContent() {
   return (
     <div className="mx-auto max-w-3xl px-6 pb-24">
-      <p className="text-sm text-slate-500">Última atualização: julho de 2026</p>
+      <p className="text-sm text-slate-500">Última atualização: dezembro de 2026</p>
 
       <P>
         Esta Política de Privacidade explica como o <strong className="text-white">PEIx</strong>{" "}
@@ -105,7 +133,10 @@ export function PoliticaPrivacidadeContent() {
       </p>
 
       <H2>2. Quais dados coletamos</H2>
-      <P>Coletamos apenas os dados que você mesmo nos fornece, nos seguintes pontos do site:</P>
+      <P>
+        Coletamos os dados que você nos fornece e, nos casos indicados abaixo, dados de
+        navegação:
+      </P>
 
       <Card className="mt-4 overflow-hidden p-0">
         <table className="w-full border-collapse text-left text-sm">
@@ -162,8 +193,8 @@ export function PoliticaPrivacidadeContent() {
       </Card>
 
       <p className="mt-4 text-slate-300">
-        Não vendemos, alugamos nem compartilhamos seus dados com terceiros para fins de
-        marketing de terceiros.
+        Não vendemos nem alugamos seus dados. Dados de navegação só são compartilhados com a
+        Meta se você aceitar os cookies de publicidade (ver seção 8).
       </p>
 
       <H2>4. Com quem compartilhamos seus dados</H2>
@@ -181,10 +212,26 @@ export function PoliticaPrivacidadeContent() {
           <strong className="text-white">Railway</strong> — hospedagem da aplicação e do banco
           de dados.
         </li>
+        <li>
+          <strong className="text-white">Meta Platforms</strong> (Facebook e Instagram) —
+          veiculação e medição dos nossos anúncios: recebe os dados de navegação do Pixel, só
+          com o seu consentimento, e os dados dos formulários de cadastro preenchidos dentro dos
+          anúncios. A Meta também trata esses dados segundo a{" "}
+          <a
+            href="https://www.facebook.com/privacy/policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo-400 underline hover:text-indigo-300"
+          >
+            política de privacidade dela
+          </a>
+          , e pode armazená-los em servidores fora do Brasil.
+        </li>
       </ul>
       <p className="mt-3 text-slate-300">
-        Esses fornecedores têm acesso aos dados estritamente necessários para prestar o serviço
-        contratado e não os utilizam para finalidades próprias.
+        Resend e Railway têm acesso aos dados estritamente necessários para prestar o serviço
+        contratado e não os utilizam para finalidades próprias. Quando há transferência
+        internacional de dados, ela segue o art. 33 da LGPD.
       </p>
 
       <H2>5. Por quanto tempo guardamos seus dados</H2>
@@ -198,6 +245,11 @@ export function PoliticaPrivacidadeContent() {
         <li>
           <strong className="text-white">Assinantes da newsletter:</strong> mantidos enquanto a
           inscrição estiver ativa; removidos imediatamente após o descadastro.
+        </li>
+        <li>
+          <strong className="text-white">Cookies da Meta:</strong> o cookie <code>_fbp</code>{" "}
+          dura até 90 dias e o <code>_fbc</code> (criado quando você chega por um anúncio), até
+          90 dias. Eles são apagados se você recusar os cookies nas preferências.
         </li>
         <li>Você pode solicitar a exclusão dos seus dados a qualquer momento — ver seção 7.</li>
       </ul>
@@ -241,12 +293,41 @@ export function PoliticaPrivacidadeContent() {
         todo e-mail enviado, sem necessidade de contato adicional.
       </p>
 
-      <H2>8. Cookies</H2>
-      <P>
-        O site utiliza apenas cookies estritamente necessários ao seu funcionamento (ex.: manter
-        o preenchimento do formulário durante a navegação). Não utilizamos cookies de
-        rastreamento publicitário nem compartilhamos dados de navegação com redes de anúncios.
-      </P>
+      <h2 id="cookies" className="mb-3 mt-12 scroll-mt-24 text-xl font-bold text-white sm:text-2xl">
+        8. Cookies e tecnologias semelhantes
+      </h2>
+      <ul className="list-disc space-y-2 pl-5 text-slate-300">
+        <li>
+          <strong className="text-white">Necessários:</strong> guardam no seu navegador escolhas
+          como o tema de alto contraste e a sua resposta ao aviso de cookies. Não identificam
+          você e não são compartilhados.
+        </li>
+        <li>
+          <strong className="text-white">Estatísticas próprias:</strong> contam visitas por meio
+          de uma chamada ao próprio site, sem cookie e sem guardar seu IP.
+        </li>
+        <li>
+          <strong className="text-white">Publicidade (Pixel da Meta), só com o seu
+          consentimento:</strong> os cookies <code>_fbp</code> e <code>_fbc</code> permitem medir
+          os resultados dos nossos anúncios e mostrar anúncios do PEIx a quem já visitou o site.
+          Não são ativados até você clicar em &ldquo;Aceitar&rdquo; no aviso de cookies.
+        </li>
+      </ul>
+      <p className="mt-3 text-slate-300">
+        Você pode mudar sua escolha quando quiser pelo link &ldquo;Preferências de
+        cookies&rdquo;, no rodapé de todas as páginas, ou apagar os cookies nas configurações do
+        seu navegador. Recusar os cookies de publicidade não muda nada no uso do site. Você
+        também pode controlar os anúncios que vê nas{" "}
+        <a
+          href="https://accountscenter.facebook.com/ad_preferences"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-indigo-400 underline hover:text-indigo-300"
+        >
+          preferências de anúncios da Meta
+        </a>
+        .
+      </p>
 
       <H2>9. Alterações a esta política</H2>
       <P>

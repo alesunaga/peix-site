@@ -5,6 +5,8 @@ import Script from "next/script";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { AnalyticsBeacon } from "@/components/site/AnalyticsBeacon";
+import { MetaPixel } from "@/components/site/MetaPixel";
+import { ConsentimentoCookies } from "@/components/site/ConsentimentoCookies";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -74,8 +76,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         <Suspense fallback={null}>
           <AnalyticsBeacon />
+          {/* Pixel da Meta: só carrega com consentimento (LGPD) */}
+          <MetaPixel />
         </Suspense>
         {children}
+        <ConsentimentoCookies />
       </body>
     </html>
   );

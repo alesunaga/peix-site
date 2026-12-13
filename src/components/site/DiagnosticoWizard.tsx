@@ -10,6 +10,7 @@ import { ArrowRight, ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react
 import { PERGUNTAS, type DetalhePergunta } from "@/lib/diagnostico-config";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { rastrearMeta } from "@/lib/meta-pixel";
 
 type Etapa = "perguntas" | "contato" | "resultado";
 type Status = "idle" | "enviando" | "erro";
@@ -74,6 +75,8 @@ export function DiagnosticoWizard() {
       const dados: Resultado = await resposta.json();
       setResultado(dados);
       setEtapa("resultado");
+      // Só o nome do evento vai para a Meta (e só se houve consentimento).
+      rastrearMeta("Lead", { content_name: "diagnostico" });
     } catch {
       setStatus("erro");
     }

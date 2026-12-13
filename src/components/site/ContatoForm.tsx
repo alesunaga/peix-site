@@ -8,6 +8,7 @@
 // Requisitos_Site_PEIx_v1.1).
 
 import { useState, FormEvent } from "react";
+import { rastrearMeta } from "@/lib/meta-pixel";
 import { Button } from "@/components/ui/Button";
 import { CheckCircle2 } from "lucide-react";
 
@@ -77,6 +78,8 @@ export function ContatoForm() {
       }
 
       setStatus("sucesso");
+      // Só o nome do evento vai para a Meta (e só se houve consentimento).
+      rastrearMeta("Lead", { content_name: "contato" });
     } catch (e) {
       setStatus("erro");
       setErro(e instanceof Error ? e.message : "Não foi possível enviar. Tente novamente.");
