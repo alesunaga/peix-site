@@ -18,18 +18,20 @@ export function ViradaSection() {
 
       <div className="mx-auto mt-8 max-w-3xl space-y-4 text-lg text-slate-300">
         <p>
-          São seis, dez horas de trabalho coletivo por documento. Foi esse custo
-          — não o ritmo do aluno — que definiu o calendário do PEI. O resultado é
+          Escrever um PEI reúne professores, AEE, coordenação e família em torno
+          de um documento. Foi esse esforço — não o ritmo do aluno — que definiu o
+          calendário do PEI. O resultado é
           que quase todo PEI está desatualizado boa parte do tempo: uma
           fotografia de março orientando decisões de setembro.
         </p>
         <p>
-          O Decreto nº 12.773/2025 pede atualização contínua. Até agora, isso não
-          fechava na conta de horas de escola nenhuma.
+          O Decreto nº 12.773/2025 pede um plano acompanhado e revisto ao longo do
+          ano. Se cada revisão recomeça o documento do zero, essa conta não fecha.
         </p>
         <p className="text-white">
-          O PEIx derruba o custo de revisar. E quando a revisão deixa de doer, o
-          PEI para de ser documento e vira outra coisa.
+          No PEIx, cada revisão parte da anterior, e cada pessoa registra o que
+          observa no mesmo lugar. Quando revisar deixa de ser recomeçar, o PEI para
+          de ser documento e vira outra coisa.
         </p>
       </div>
 

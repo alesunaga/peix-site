@@ -52,6 +52,10 @@ export function carregarMetaPixel() {
 
   if (!iniciado) {
     window.fbq("consent", "grant");
+    // Desliga os eventos automáticos da Meta (SubscribedButtonClick etc.),
+    // que mandariam o texto dos botões clicados, inclusive as respostas do
+    // diagnóstico. Só vão os eventos que disparamos de propósito.
+    window.fbq("set", "autoConfig", false, META_PIXEL_ID);
     window.fbq("init", META_PIXEL_ID);
     iniciado = true;
   }
